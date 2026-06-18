@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Calculator</title>
+    <style>
+        * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+body {
+  background: #f0f4f8;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.calculator {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+.input-section {
+  margin-bottom: 16px;
+}
+.input-section label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.input-section span {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #2c3e50;
+}
+input[type="range"] {
+  width: 100%;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover {
+  background: #4338ca;
+}
+.output-section {
+  background: #f7fafc;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+}
+.output-section p {
+  margin: 0 0 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.output-section p:last-child {
+  margin-bottom: 0;
+  font-weight: 700;
+}
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1><i>FD CALCULATOR</i></h1>
+        <div class="input-section">
+            <label for="investment">INVESTIMENT</label>
+            <span id="investment-value">1000</span>
+            <input type="range" id="investment" min="1000" max="1000000" step="1000" value="1000000">
+        </div>
+        <div class="input-section">
+            <label for="rate-of-interest">RATE OF INTEREST</label>
+            <span id="rate-of-interest-value">6.5%</span>
+            <input type="range" id="rate-of-interest" min="1" max="10" step="0.1" value="6.5">
+        </div>
+        <div class="input-section">
+            <label for="time">TIME</label>
+            <span id="time-value">6 years</span>
+            <input type="range" id="time" min="1" max="65" step="1" value="6">
+        </div>
+        <button onclick="calculate()">invest now</button>
+        <div class="output-section">
+            <p>Invested Amount: <span id="invested-amount">--</span></p>
+            <p>Estimated Return: <span id="estimated-return">--</span></p>
+            <p>Total Amount: <span id="total-amount">--</span></p>
+        </div>        
+    </div>
+</body>
+    <script src="script.js"></script>
+</html>
